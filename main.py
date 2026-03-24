@@ -5,6 +5,7 @@ dotenv.load_dotenv()
 
 from crewai import Crew, Agent, Task
 from crewai.project import CrewBase, agent, crew, task
+from tools import count_letters
 
 
 @CrewBase
@@ -17,8 +18,22 @@ class TranslatorCrew:
             # AI가 더 잘 돌아가게 하고 싶다면 이 세 개에 투자를 많이 해야 한다.
             config=self.agents_config["translator_agent"]
         )
+    
+    @agent
+    def counter_agent(self):
+        return Agent(
+            # AI가 더 잘 돌아가게 하고 싶다면 이 세 개에 투자를 많이 해야 한다.
+            config=self.agents_config["counter_agent"],
+            tools=[count_letters]
 
+        )
 
+    @task
+    def count_task(self):
+        return Task(
+            config=self.tasks_config["count_task"]
+        )
+    
     @task
     def translate_task(self):
         return Task(
